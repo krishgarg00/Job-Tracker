@@ -1,0 +1,115 @@
+.dashboard-page .hero {
+  padding: 60px 0 40px;
+}
+
+.dashboard-page .hero h1 {
+  font-size: 40px;
+  font-weight: 700;
+}
+
+.dashboard-page .hero p {
+  color: #777;
+}
+
+.dashboard-page .stat-card {
+  border: none;
+  border-radius: 15px;
+  transition: transform 0.2s;
+}
+
+.dashboard-page .stat-card:hover {
+  transform: translateY(-3px);
+}
+
+.dashboard-page .stat-number {
+  font-size: 30px;
+  font-weight: 700;
+}
+
+.dashboard-page .stat-label {
+  color: #777;
+  font-size: 14px;
+}
+
+.dashboard-page .application-card {
+  border: none;
+  border-radius: 15px;
+}
+
+.dashboard-page .status-summary-item {
+  padding: 8px 0;
+}
+
+.dashboard-page .status-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.dashboard-page .status-dot-applied {
+  background: #ffc107;
+}
+
+.dashboard-page .status-dot-interview {
+  background: #0d6efd;
+}
+
+.dashboard-page .status-dot-offer {
+  background: #198754;
+}
+
+.dashboard-page .status-dot-rejected {
+  background: #dc3545;
+}
+
+.dashboard-page .status-progress {
+  height: 7px;
+  border-radius: 10px;
+  background: #eeeeee;
+}
+
+.dashboard-page .status-progress .progress-bar {
+  border-radius: 10px;
+}
+
+.dashboard-page .status-insight {
+  background: #f8f8f8;
+  border: 1px solid #eeeeee;
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.dashboard-page .recent-application {
+  padding: 18px 0;
+  border-bottom: 1px solid #eeeeee;
+}
+
+.dashboard-page .recent-application:last-child {
+  border-bottom: none;
+}
+
+.dashboard-page .recent-company {
+  font-weight: 600;
+  font-size: 16px;
+}
+
+.dashboard-page .recent-position {
+  color: #777;
+  font-size: 14px;
+}
+
+.dashboard-page .recent-date {
+  color: #777;
+  font-size: 13px;
+}
+
+@media (max-width: 768px) {
+  .dashboard-page .hero {
+    padding-top: 35px;
+  }
+
+  .dashboard-page .hero h1 {
+    font-size: 32px;
+  }
+}
