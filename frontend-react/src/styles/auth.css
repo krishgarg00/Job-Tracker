@@ -1,0 +1,5 @@
+.auth-page .login-card,
+.auth-page .signup-card {
+  border: none;
+  border-radius: 15px;
+}

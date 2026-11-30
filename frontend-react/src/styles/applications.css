@@ -1,0 +1,74 @@
+.applications-page .page-header {
+  padding: 45px 0 30px;
+}
+
+.applications-page .page-header h1 {
+  font-size: 36px;
+  font-weight: 700;
+}
+
+.applications-page .page-header p {
+  color: #777;
+}
+
+.applications-page .application-card {
+  border: none;
+  border-radius: 15px;
+}
+
+.applications-page .form-control,
+.applications-page .form-select {
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+
+.applications-page textarea.form-control {
+  resize: vertical;
+}
+
+.applications-page .job-card {
+  border: none;
+  border-radius: 15px;
+  transition: transform 0.2s;
+}
+
+.applications-page .job-card:hover {
+  transform: translateY(-3px);
+}
+
+.applications-page .search-box {
+  max-width: 350px;
+}
+
+.modal-content {
+  border: none;
+  border-radius: 15px;
+  overflow: hidden;
+}
+
+.modal-header {
+  padding: 20px 24px;
+  border-bottom: 1px solid #eeeeee;
+}
+
+.modal-body {
+  padding: 24px;
+}
+
+.modal-title {
+  font-size: 20px;
+}
+
+@media (max-width: 768px) {
+  .applications-page .page-header {
+    padding-top: 30px;
+  }
+
+  .applications-page .page-header h1 {
+    font-size: 30px;
+  }
+
+  .applications-page .search-box {
+    max-width: 100%;
+  }
+}

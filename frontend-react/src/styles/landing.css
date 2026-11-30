@@ -1,0 +1,702 @@
+.landing-page .hero {
+  min-height: 620px;
+  display: flex;
+  align-items: center;
+  padding: 80px 0;
+  background: #f8f8f8;
+  position: relative;
+  overflow: hidden;
+}
+
+.landing-page .hero::before {
+  content: "";
+  position: absolute;
+  width: 420px;
+  height: 420px;
+  border: 1px solid #e1e1e1;
+  border-radius: 50%;
+  right: -160px;
+  top: -120px;
+  pointer-events: none;
+}
+
+.landing-page .hero::after {
+  content: "";
+  position: absolute;
+  width: 260px;
+  height: 260px;
+  border: 1px solid #e8e8e8;
+  border-radius: 50%;
+  right: 70px;
+  bottom: -170px;
+  pointer-events: none;
+}
+
+.landing-page .hero .container {
+  position: relative;
+  z-index: 2;
+}
+
+.landing-page .hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid #d8d8d8;
+  border-radius: 30px;
+  padding: 7px 13px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  background: #fff;
+}
+
+.landing-page .hero-eyebrow-dot {
+  width: 7px;
+  height: 7px;
+  background: #000;
+  border-radius: 50%;
+}
+
+.landing-page .hero h1 {
+  font-size: clamp(42px, 6vw, 72px);
+  line-height: 1.05;
+  font-weight: 700;
+  letter-spacing: -2px;
+}
+
+.landing-page .hero h1 span {
+  color: #555;
+}
+
+.landing-page .hero p {
+  color: #666;
+  font-size: 18px;
+  line-height: 1.7;
+  max-width: 650px;
+}
+
+.landing-page .hero-buttons {
+  margin-top: 30px;
+}
+
+.landing-page .hero-buttons .btn {
+  border-radius: 8px;
+  padding: 12px 24px;
+}
+
+.landing-page .hero-note {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 22px;
+  color: #555;
+  font-size: 13px;
+}
+
+.landing-page .hero-note strong {
+  color: #111;
+}
+
+.landing-page .dashboard-preview {
+  background: #000;
+  border-radius: 18px;
+  padding: 18px;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.15);
+  position: relative;
+}
+
+.landing-page .preview-window {
+  background: #fff;
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.landing-page .preview-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.landing-page .preview-title {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.landing-page .preview-button {
+  background: #000;
+  color: #fff;
+  border-radius: 6px;
+  padding: 7px 12px;
+  font-size: 11px;
+}
+
+.landing-page .preview-stat {
+  border: 1px solid #eee;
+  border-radius: 10px;
+  padding: 15px;
+  margin-bottom: 12px;
+}
+
+.landing-page .preview-number {
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.landing-page .preview-label {
+  color: #777;
+  font-size: 11px;
+}
+
+.landing-page .preview-badge {
+  position: absolute;
+  right: -14px;
+  bottom: -18px;
+  background: #fff;
+  border: 1px solid #e5e5e5;
+  border-radius: 12px;
+  padding: 13px 16px;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.1);
+  z-index: 3;
+}
+
+.landing-page .preview-badge-title {
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.landing-page .preview-badge-text {
+  font-size: 10px;
+  color: #777;
+  margin-top: 3px;
+}
+
+.landing-page .section {
+  padding: 100px 0;
+}
+
+.landing-page .section-title {
+  font-size: 40px;
+  font-weight: 700;
+  letter-spacing: -1px;
+}
+
+.landing-page .section-subtitle {
+  color: #777;
+  font-size: 17px;
+  max-width: 650px;
+  margin: 15px auto 50px;
+}
+
+.landing-page .feature-card {
+  background: #fff;
+  border: none;
+  border-radius: 15px;
+  padding: 30px;
+  height: 100%;
+  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.05);
+  transition: transform 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+
+.landing-page .feature-card:hover {
+  transform: translateY(-5px);
+}
+
+.landing-page .feature-card::after {
+  content: "";
+  position: absolute;
+  width: 90px;
+  height: 90px;
+  border: 1px solid #eeeeee;
+  border-radius: 50%;
+  right: -35px;
+  bottom: -35px;
+}
+
+.landing-page .feature-number {
+  width: 42px;
+  height: 42px;
+  background: #000;
+  color: #fff;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.landing-page .feature-card h4 {
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.landing-page .feature-card p {
+  color: #777;
+  line-height: 1.7;
+  margin-bottom: 0;
+}
+
+.landing-page .resume-feature {
+  background: #111;
+  color: #fff;
+}
+
+.landing-page .resume-feature p {
+  color: #aaa;
+}
+
+.landing-page .resume-feature .feature-number {
+  background: #fff;
+  color: #000;
+}
+
+.landing-page .resume-feature .btn {
+  border-color: #fff;
+  color: #fff;
+  position: relative;
+  z-index: 2;
+}
+
+.landing-page .resume-feature .btn:hover {
+  background: #fff;
+  color: #000;
+}
+
+/* Career Toolkit */
+.landing-page .toolkit {
+  padding: 100px 0;
+  background: #fff;
+}
+
+.landing-page .toolkit-card {
+  position: relative;
+  overflow: hidden;
+  background: #f7f7f7;
+  border: 1px solid #e4e4e4;
+  border-radius: 24px;
+  padding: 60px;
+  box-shadow: 0 20px 55px rgba(0, 0, 0, 0.07);
+}
+
+.landing-page .toolkit-card::before {
+  content: "";
+  position: absolute;
+  width: 320px;
+  height: 320px;
+  border: 1px solid #e3e3e3;
+  border-radius: 50%;
+  right: -150px;
+  top: -160px;
+  pointer-events: none;
+}
+
+.landing-page .toolkit-card::after {
+  content: "";
+  position: absolute;
+  width: 180px;
+  height: 180px;
+  border: 1px solid #e8e8e8;
+  border-radius: 50%;
+  left: -110px;
+  bottom: -100px;
+  pointer-events: none;
+}
+
+.landing-page .toolkit-card > .row {
+  position: relative;
+  z-index: 2;
+}
+
+.landing-page .toolkit-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #666;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+}
+
+.landing-page .toolkit-dot {
+  width: 7px;
+  height: 7px;
+  background: #000;
+  border-radius: 50%;
+}
+
+.landing-page .toolkit h2 {
+  font-size: clamp(35px, 4vw, 50px);
+  line-height: 1.08;
+  letter-spacing: -1.8px;
+  font-weight: 700;
+  margin-top: 17px;
+  max-width: 590px;
+}
+
+.landing-page .toolkit h2 span {
+  color: #666;
+}
+
+.landing-page .toolkit-description {
+  max-width: 600px;
+  color: #666;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.landing-page .toolkit-features {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 28px;
+  max-width: 610px;
+}
+
+.landing-page .toolkit-feature {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  background: #fff;
+  border: 1px solid #e4e4e4;
+  border-radius: 12px;
+  padding: 12px;
+}
+
+.landing-page .feature-check {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #000;
+  color: #fff;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.landing-page .toolkit-feature strong {
+  display: block;
+  font-size: 11px;
+  color: #222;
+}
+
+.landing-page .toolkit-feature small {
+  display: block;
+  color: #888;
+  font-size: 9px;
+  margin-top: 3px;
+}
+
+.landing-page .toolkit-action {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: 30px;
+}
+
+.landing-page .toolkit-action .btn {
+  border-radius: 9px;
+  padding: 12px 18px;
+}
+
+.landing-page .toolkit-action .btn span {
+  margin-left: 8px;
+  font-size: 16px;
+}
+
+.landing-page .toolkit-mini-text {
+  color: #888;
+  font-size: 9px;
+  line-height: 1.5;
+}
+
+.landing-page .toolkit-mini-text strong {
+  color: #222;
+}
+
+.landing-page .resume-showcase {
+  background: #000;
+  border-radius: 18px;
+  padding: 15px;
+  box-shadow: 0 25px 55px rgba(0, 0, 0, 0.18);
+  transform: rotate(1deg);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.landing-page .resume-showcase:hover {
+  transform: rotate(0deg) translateY(-5px);
+  box-shadow: 0 30px 65px rgba(0, 0, 0, 0.22);
+}
+
+.landing-page .showcase-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #aaa;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  padding: 3px 5px 12px;
+}
+
+.landing-page .ready-badge {
+  border: 1px solid #555;
+  border-radius: 20px;
+  color: #fff;
+  padding: 4px 8px;
+  font-size: 7px;
+  letter-spacing: 1px;
+}
+
+.landing-page .resume-sheet {
+  background: #fff;
+  border-radius: 9px;
+  min-height: 330px;
+  padding: 24px;
+}
+
+.landing-page .resume-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.landing-page .resume-name {
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+.landing-page .resume-role {
+  margin-top: 4px;
+  font-size: 7px;
+  font-weight: 700;
+  letter-spacing: 1.3px;
+  color: #777;
+}
+
+.landing-page .resume-initial {
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #111;
+  color: #fff;
+  border-radius: 9px;
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.landing-page .resume-contact {
+  margin-top: 13px;
+  padding-bottom: 13px;
+  border-bottom: 1px solid #ddd;
+  color: #777;
+  font-size: 6.5px;
+}
+
+.landing-page .resume-section-title {
+  margin-top: 17px;
+  margin-bottom: 8px;
+  font-size: 7px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+  color: #222;
+}
+
+.landing-page .resume-line {
+  height: 4px;
+  background: #e5e5e5;
+  border-radius: 4px;
+  margin-top: 6px;
+}
+
+.landing-page .resume-line.large {
+  width: 94%;
+}
+
+.landing-page .resume-line.medium {
+  width: 78%;
+}
+
+.landing-page .resume-line.small {
+  width: 55%;
+}
+
+.landing-page .resume-skills {
+  display: flex;
+  gap: 6px;
+}
+
+.landing-page .resume-skills span {
+  width: 42px;
+  height: 14px;
+  border: 1px solid #ddd;
+  border-radius: 20px;
+}
+
+.landing-page .showcase-bottom {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 5px 2px;
+  color: #777;
+  font-size: 7px;
+}
+
+/* How It Works & Tracker */
+.landing-page .step-card {
+  text-align: center;
+  padding: 25px;
+}
+
+.landing-page .step-number {
+  width: 55px;
+  height: 55px;
+  border: 2px solid #000;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 20px;
+  font-weight: 700;
+  font-size: 18px;
+}
+
+.landing-page .step-card h5 {
+  font-weight: 700;
+}
+
+.landing-page .step-card p {
+  color: #777;
+  line-height: 1.6;
+}
+
+.landing-page .tracker-section {
+  background: #000;
+  color: #fff;
+}
+
+.landing-page .tracker-section .section-subtitle {
+  color: #aaa;
+}
+
+.landing-page .tracker-card {
+  background: #fff;
+  color: #111;
+  border-radius: 16px;
+  padding: 25px;
+  height: 100%;
+}
+
+.landing-page .tracker-card h5 {
+  font-weight: 700;
+}
+
+.landing-page .tracker-card p {
+  color: #777;
+  line-height: 1.6;
+}
+
+.landing-page .tracker-status {
+  display: inline-block;
+  background: #f1f1f1;
+  border-radius: 20px;
+  padding: 5px 12px;
+  font-size: 12px;
+  margin-top: 8px;
+}
+
+.landing-page .cta {
+  padding: 100px 0;
+  text-align: center;
+}
+
+.landing-page .cta h2 {
+  font-size: 42px;
+  font-weight: 700;
+}
+
+.landing-page .cta p {
+  color: #777;
+  font-size: 17px;
+  margin: 15px auto 30px;
+}
+
+.landing-page .cta .btn {
+  border-radius: 8px;
+  padding: 12px 25px;
+}
+
+@media (max-width: 991px) {
+  .landing-page .hero {
+    padding: 60px 0;
+  }
+
+  .landing-page .dashboard-preview {
+    margin-top: 50px;
+  }
+
+  .landing-page .preview-badge {
+    right: 10px;
+    bottom: -15px;
+  }
+
+  .landing-page .toolkit-card {
+    padding: 40px 30px;
+  }
+
+  .landing-page .resume-showcase {
+    margin-top: 15px;
+  }
+}
+
+@media (max-width: 768px) {
+  .landing-page .hero-eyebrow {
+    font-size: 10px;
+  }
+
+  .landing-page .hero-note {
+    font-size: 12px;
+  }
+
+  .landing-page .section {
+    padding: 70px 0;
+  }
+
+  .landing-page .section-title {
+    font-size: 32px;
+  }
+
+  .landing-page .cta h2 {
+    font-size: 32px;
+  }
+
+  .landing-page .toolkit {
+    padding: 70px 0;
+  }
+
+  .landing-page .toolkit-card {
+    padding: 30px 20px;
+  }
+
+  .landing-page .toolkit h2 {
+    font-size: 33px;
+  }
+
+  .landing-page .toolkit-features {
+    grid-template-columns: 1fr;
+  }
+
+  .landing-page .toolkit-action {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
