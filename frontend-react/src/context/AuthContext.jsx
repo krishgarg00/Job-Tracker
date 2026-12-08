@@ -89,6 +89,15 @@ export function AuthProvider({ children }) {
     [persistSession]
   );
 
+  const googleLogin = useCallback(
+    async (credential) => {
+      const result = await authApi.googleLogin(credential);
+      persistSession(result.token, result.user);
+      return result;
+    },
+    [persistSession]
+  );
+
   const clearWelcome = useCallback(() => {
     sessionStorage.removeItem("showWelcome");
     setShowWelcome(false);
@@ -108,9 +117,19 @@ export function AuthProvider({ children }) {
       clearWelcome,
       login,
       signup,
+      googleLogin,
       logout: clearSession,
     }),
-    [token, user, showWelcome, clearWelcome, login, signup, clearSession]
+    [
+      token,
+      user,
+      showWelcome,
+      clearWelcome,
+      login,
+      signup,
+      googleLogin,
+      clearSession,
+    ]
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

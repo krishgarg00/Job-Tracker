@@ -1,5 +1,6 @@
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
+const { OAuth2Client } = require("google-auth-library");
 const User = require("../models/User");
 
 const JWT_SECRET = process.env.JWT_SECRET || "jobvault_jwt_secret_key_2026";
@@ -105,6 +106,13 @@ const login = async (req, res) => {
       });
     }
 
+    if (!user.password) {
+      return res.status(401).json({
+        success: false,
+        message: "This account uses Google Sign-In. Please continue with Google."
+      });
+    }
+
     const isPasswordValid = await bcrypt.compare(
       password,
       user.password
@@ -139,4 +147,101 @@ const login = async (req, res) => {
   }
 };
 
-module.exports = { signup, login };
+// POST /api/auth/google
+const googleLogin = async (req, res) => {
+  try {
+    const googleClientId = process.env.GOOGLE_CLIENT_ID;
+    if (!googleClientId) {
+      return res.status(500).json({
+        success: false,
+        message: "Google authentication is not configured on the server"
+      });
+    }
+
+    const { credential } = req.body;
+    if (!credential) {
+      return res.status(400).json({
+        success: false,
+        message: "Google credential token is required"
+      });
+    }
+
+    const client = new OAuth2Client(googleClientId);
+    const ticket = await client.verifyIdToken({
+      idToken: credential,
+      audience: googleClientId
+    });
+
+    const payload = ticket.getPayload();
+    if (!payload || !payload.email) {
+      return res.status(401).json({
+        success: false,
+        message: "Unable to verify Google account"
+      });
+    }
+
+    if (payload.email_verified === false) {
+      return res.status(401).json({
+        success: false,
+        message: "Google account email is not verified"
+      });
+    }
+
+    const normalizedEmail = payload.email.trim().toLowerCase();
+    const googleId = payload.sub;
+    const displayName =
+      (payload.name && payload.name.trim()) ||
+      normalizedEmail.split("@")[0];
+    const picture = payload.picture || "";
+
+    let user = await User.findOne({
+      $or: [{ googleId }, { email: normalizedEmail }]
+    });
+
+    if (user) {
+      let modified = false;
+      if (!user.googleId) {
+        user.googleId = googleId;
+        modified = true;
+      }
+      if (!user.avatar && picture) {
+        user.avatar = picture;
+        modified = true;
+      }
+      if (modified) {
+        await user.save();
+      }
+    } else {
+      user = await User.create({
+        name: displayName,
+        email: normalizedEmail,
+        googleId,
+        authProvider: "google",
+        avatar: picture
+      });
+    }
+
+    const token = generateToken(user._id.toString());
+
+    return res.status(200).json({
+      success: true,
+      message: "Login successful",
+      token,
+      user: {
+        id: user._id,
+        name: user.name,
+        email: user.email,
+        avatar: user.avatar
+      }
+    });
+  } catch (error) {
+    console.error("Google login error:", error.message);
+
+    return res.status(401).json({
+      success: false,
+      message: "Google authentication failed"
+    });
+  }
+};
+
+module.exports = { signup, login, googleLogin };

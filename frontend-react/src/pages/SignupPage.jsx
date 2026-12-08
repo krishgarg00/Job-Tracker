@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, Navigate, useNavigate } from "react-router-dom";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
+import GoogleAuthButton from "../components/GoogleAuthButton";
 import { useAuth } from "../context/AuthContext";
 import "../styles/auth.css";
 
@@ -184,6 +185,12 @@ export default function SignupPage() {
                     {loading ? "Creating Account..." : "Sign Up"}
                   </button>
                 </form>
+
+                <GoogleAuthButton
+                  disabled={loading}
+                  onSuccess={() => navigate("/dashboard", { replace: true })}
+                  onError={(message) => setError(message)}
+                />
 
                 <p className="text-center mt-4 mb-0">
                   Already have an account?{" "}

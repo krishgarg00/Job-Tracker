@@ -21,9 +21,13 @@ export class ApiError extends Error {
 async function apiRequest(path, options = {}) {
   const { auth = true, headers = {}, body, ...rest } = options;
   const token = auth ? sessionStorage.getItem("token") : null;
+  const isFormData =
+    typeof FormData !== "undefined" && body instanceof FormData;
 
   const requestHeaders = {
-    ...(body ? { "Content-Type": "application/json" } : {}),
+    ...(body !== undefined && !isFormData
+      ? { "Content-Type": "application/json" }
+      : {}),
     ...(token ? { Authorization: `Bearer ${token}` } : {}),
     ...headers,
   };
@@ -31,10 +35,20 @@ async function apiRequest(path, options = {}) {
   const response = await fetch(`${API_BASE_URL}${path}`, {
     ...rest,
     headers: requestHeaders,
-    ...(body !== undefined ? { body: JSON.stringify(body) } : {}),
+    ...(body !== undefined
+      ? { body: isFormData ? body : JSON.stringify(body) }
+      : {}),
   });
 
-  const data = await response.json().catch(() => ({}));
+  const rawText = await response.text().catch(() => "");
+  let data = {};
+  if (rawText) {
+    try {
+      data = JSON.parse(rawText);
+    } catch {
+      data = {};
+    }
+  }
 
   if (!response.ok) {
     if (auth && token && (response.status === 401 || response.status === 403)) {
@@ -46,8 +60,13 @@ async function apiRequest(path, options = {}) {
       );
     }
 
+    const fallbackMessage =
+      response.status === 404
+        ? `API route not found (404) at ${API_BASE_URL}${path}. Please restart or redeploy your backend server.`
+        : `Request failed (HTTP ${response.status}). Please try again.`;
+
     throw new ApiError(
-      data.message || "Request failed. Please try again.",
+      data.message || fallbackMessage,
       response.status,
       data
     );
@@ -68,6 +87,12 @@ export const authApi = {
       method: "POST",
       auth: false,
       body: payload,
+    }),
+  googleLogin: (credential) =>
+    apiRequest("/auth/google", {
+      method: "POST",
+      auth: false,
+      body: { credential },
     }),
 };
 
@@ -106,5 +131,24 @@ export const resumesApi = {
   remove: (id) =>
     apiRequest(`/resumes/${encodeURIComponent(id)}`, {
       method: "DELETE",
+    }),
+};
+
+export const analyzerApi = {
+  getStatus: () => apiRequest("/analyzer/status"),
+  getHistory: () => apiRequest("/analyzer/history"),
+  deleteHistory: (id) =>
+    apiRequest(`/analyzer/history/${encodeURIComponent(id)}`, {
+      method: "DELETE",
+    }),
+  analyzeUpload: (formData) =>
+    apiRequest("/analyzer/analyze-upload", {
+      method: "POST",
+      body: formData,
+    }),
+  analyzeSaved: (payload) =>
+    apiRequest("/analyzer/analyze-saved", {
+      method: "POST",
+      body: payload,
     }),
 };
