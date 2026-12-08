@@ -168,6 +168,16 @@ export default function MyResumesPage() {
 
                     <button
                       type="button"
+                      className="btn btn-outline-dark"
+                      onClick={() =>
+                        navigate(`/resume-analyzer?resumeId=${resume._id}`)
+                      }
+                    >
+                      Analyze
+                    </button>
+
+                    <button
+                      type="button"
                       className="btn btn-outline-danger"
                       onClick={() => handleDelete(resume)}
                     >

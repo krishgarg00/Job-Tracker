@@ -11,6 +11,7 @@ import MyResumesPage from "./pages/MyResumesPage";
 import ResumeInputPage from "./pages/ResumeInputPage";
 import TemplateSelectPage from "./pages/TemplateSelectPage";
 import ResumePreviewPage from "./pages/ResumePreviewPage";
+import ResumeAnalyzerPage from "./pages/ResumeAnalyzerPage";
 
 export default function App() {
   return (
@@ -42,6 +43,14 @@ export default function App() {
             element={
               <ProtectedRoute>
                 <ResumeBuilderPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/resume-analyzer"
+            element={
+              <ProtectedRoute>
+                <ResumeAnalyzerPage />
               </ProtectedRoute>
             }
           />

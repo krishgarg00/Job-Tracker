@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, Navigate, useLocation, useNavigate } from "react-router-dom";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
+import GoogleAuthButton from "../components/GoogleAuthButton";
 import { useAuth } from "../context/AuthContext";
 import "../styles/auth.css";
 
@@ -108,6 +109,12 @@ export default function LoginPage() {
                     {loading ? "Logging in..." : "Login"}
                   </button>
                 </form>
+
+                <GoogleAuthButton
+                  disabled={loading}
+                  onSuccess={() => navigate(from, { replace: true })}
+                  onError={(message) => setError(message)}
+                />
 
                 <p className="text-center mt-4 mb-0">
                   Don&apos;t have an account?{" "}
