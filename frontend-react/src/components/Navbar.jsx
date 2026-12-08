@@ -55,6 +55,11 @@ export default function Navbar({ variant = "app" }) {
                       Resume Builder
                     </NavLink>
                   </li>
+                  <li className="nav-item">
+                    <NavLink className={navLinkClass} to="/resume-analyzer">
+                      Resume Analyser
+                    </NavLink>
+                  </li>
                   {isAuthenticated && (
                     <>
                       <li className="nav-item">
@@ -97,6 +102,11 @@ export default function Navbar({ variant = "app" }) {
                   <li className="nav-item">
                     <NavLink className={navLinkClass} to="/resume-builder">
                       Resume Builder
+                    </NavLink>
+                  </li>
+                  <li className="nav-item">
+                    <NavLink className={navLinkClass} to="/resume-analyzer">
+                      Resume Analyser
                     </NavLink>
                   </li>
                   <li className="nav-item">

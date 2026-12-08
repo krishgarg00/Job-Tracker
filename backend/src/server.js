@@ -37,19 +37,37 @@ app.use(
 );
 
 app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
 
 const authRoutes = require("./routes/auth.routes");
 const applicationRoutes = require("./routes/application.routes");
 const resumeRoutes = require("./routes/resume.routes");
+const analyzerRoutes = require("./routes/analyzer.routes");
 
 app.use("/api/applications", applicationRoutes);
 app.use("/api/auth", authRoutes);
 app.use("/api/resumes", resumeRoutes);
+app.use("/api/analyzer", analyzerRoutes);
 
 app.get("/", (req, res) => {
   res.json({
     success: true,
     message: "JobVault API is running",
+  });
+});
+
+app.use((req, res) => {
+  res.status(404).json({
+    success: false,
+    message: `Route not found: ${req.method} ${req.originalUrl}`,
+  });
+});
+
+app.use((err, req, res, next) => {
+  console.error("Server error:", err);
+  res.status(err.status || 500).json({
+    success: false,
+    message: err.message || "Internal server error",
   });
 });
 
