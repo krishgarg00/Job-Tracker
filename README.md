@@ -1,111 +1,83 @@
-# 🚀 JobVault - Job Application Tracker & Resume Builder
+# 🚀 JobVault × SkillSync — AI-Powered Career Management & Job Tracker
 
-JobVault is a web-based career management application that helps users organize their job applications and create professional resumes from one place.
-
-The application combines **job application tracking, application analytics, authentication, and resume building** into a single platform designed to simplify the job-search process.
+JobVault is a full-stack career management platform that combines **job application tracking, application analytics, a multi-template resume builder, and SkillSync's AI-powered resume analysis** into a single web application.
 
 ---
 
 ## 📌 Overview
 
-JobVault provides users with a centralized platform to manage different stages of their job search.
+JobVault streamlines the entire job-search workflow from building a resume to tailoring it for roles and tracking every application.
 
 Users can:
 
-- Create an account
-- Login and manage their session
-- Add job applications
-- View their applications
-- Edit existing applications
-- Delete applications
-- Track application status
-- View application statistics
-- Access job links directly
-- Add notes to applications
-- Build and manage their resume
-- View their job-search activity through a dashboard
+- Sign up and log in with **Email/Password** or **Google OAuth 2.0**
+- Add, view, edit, and delete job applications with company, role, location, job type, date, URL, and notes
+- Track application progress across statuses (`Applied`, `Interview`, `Offer`, `Rejected`, `Selected`)
+- Monitor job-search metrics and visual status breakdowns on the **Dashboard**
+- Build, edit, preview, and manage multiple resumes across **4 resume templates**
+- **Upload PDF resumes** or **select saved JobVault resumes** in the **SkillSync Resume Analyser**
+- Receive **AI-driven ATS & Job Compatibility scores**, matched/missing skills, strengths, weaknesses, and actionable recommendations
+- Prefill job descriptions directly from tracked applications and revisit past analysis reports
 
 ---
 
 ## ✨ Features
 
-### 🔐 Authentication
+### 🔐 Authentication & Session Management
 
-- User registration
-- Login system
-- Session-based authentication
-- Logout functionality
-- Protected application pages
+- Email/password registration and login (`bcryptjs` password hashing + JWT authentication)
+- **Continue with Google** via Google Identity Services (`@react-oauth/google` + `google-auth-library`)
+- Protected frontend routes and authenticated backend endpoints
+- Session persistence and logout
 
 ### 📋 Job Application Tracking
 
-Users can create and manage applications containing:
+Create, edit, and manage applications with:
 
-- Company name
-- Job position
-- Location
-- Application status
-- Application date
-- Job posting link
-- Notes
+- Company name & job role
+- Location & job type
+- Application status (`Applied`, `Interview`, `Offer`, `Rejected`, `Selected`)
+- Application date, job posting URL, and notes
 
-### ✏️ Edit Applications
+### 📊 Dashboard & Application Analytics
 
-Existing applications can be edited without creating duplicate records.
+- Overview cards for total applications, active applications, interviews, and offers
+- Recent applications activity feed and dynamic status insights
+- Interactive **Chart.js** pie chart breaking down application statuses
 
-### 🗑️ Delete Applications
+### 📄 Resume Builder & Templates
 
-Users can delete applications they no longer want to track.
+- Create and manage multiple resumes in **My Resumes**
+- Structured editor for personal info, summary, education, experience, skills, and projects
+- **4 customizable templates** (`Template1` – `Template4`) with live preview
 
-### 🎨 Application Status Tracking
+### 🤖 SkillSync AI Resume Analyser
 
-Applications are visually categorized according to their status:
+Powered by **Microsoft Foundry**, **Azure Document Intelligence**, and **Azure Blob Storage**:
 
-- 🟡 Applied
-- 🔵 Interview
-- 🟢 Offer
-- 🔴 Rejected
-
-### 📊 Dashboard
-
-The dashboard provides an overview of the user's job search, including:
-
-- Total applications
-- Applied applications
-- Interviews
-- Offers
-- Application status overview
-
-### 📈 Application Analytics
-
-JobVault provides a visual breakdown of application statuses so users can quickly understand their application progress.
-
-### 📄 Resume Builder
-
-JobVault also includes a resume builder that allows users to create a professional resume directly within the application.
-
-Users can build their resume by entering relevant career information and generate a structured resume without leaving the platform.
-
-The Resume Builder is designed to make it easier for users to:
-
-- Create a resume
-- Organize professional information
-- Maintain resume details
-- Prepare a resume while applying for jobs
+- **Dual Input Modes**: Upload a PDF resume (up to 4 MB) to **Azure Blob Storage** + extract text via **Azure Document Intelligence** (`prebuilt-read`), or analyze any saved resume directly from **My Resumes**
+- **Job Description Matching**: Paste any target job description or prefill details from a tracked JobVault application
+- **AI Insights**:
+  - **ATS Compatibility Score** (`/ 100`) & **Job Compatibility Score** (`/ 100`)
+  - **Matched Skills** & **Missing Skills** (skill-gap identification)
+  - **Strengths**, **Areas to Improve**, and **Recommended Actions**
+- **Saved Analysis History**: Per-user analysis reports stored in MongoDB so you can reopen or delete past evaluations anytime
 
 ---
 
 ## 🛠️ Tech Stack
 
-| Technology | Purpose |
-|------------|---------|
-| HTML5 | Page structure |
-| CSS3 | Styling |
-| JavaScript | Application logic |
-| Bootstrap 5 | Responsive UI |
-| JSON Server | Mock REST API |
-| Chart.js | Application analytics |
-| Git & GitHub | Version control |
+| Layer | Technology | Purpose |
+|-------|------------|---------|
+| Frontend | React 19, Vite 6, React Router v7 | Single-page application & routing |
+| UI & Charts | Bootstrap 5, Custom CSS, Chart.js | Responsive UI & status analytics |
+| Auth | JWT, `bcryptjs`, `@react-oauth/google`, `google-auth-library` | Email/password & Google Sign-In |
+| Backend | Node.js, Express 5, `multer`, `dotenv` | REST API, file uploads, & config |
+| Database | MongoDB & Mongoose | Users, applications, resumes, & analysis history |
+| Cloud Storage | Azure Blob Storage (`@azure/storage-blob`) | Uploaded PDF resume storage |
+| Document Parsing | Azure Document Intelligence (`@azure/ai-form-recognizer`) | PDF text extraction (`prebuilt-read`) |
+| AI Engine | Microsoft Foundry / Azure OpenAI (`openai` SDK) | Resume scoring, skill extraction, & job matching |
+| Deployment | Vercel (Frontend) & Render (Backend) | Production hosting |
 
 ---
 
@@ -144,24 +116,131 @@ The Resume Builder is designed to make it easier for users to:
 ## 📂 Project Structure
 
 ```text
-Job-Application-Tracker/
+Job-Tracker/
 │
-├── index.html
-├── login.html
-├── signup.html
-├── home.html
-├── applications.html
-├── resume.html
+├── backend/
+│   ├── src/
+│   │   ├── config/
+│   │   │   └── db.js
+│   │   ├── controllers/
+│   │   │   ├── analyzer.controller.js
+│   │   │   ├── application.controller.js
+│   │   │   ├── auth.controller.js
+│   │   │   └── resume.controller.js
+│   │   ├── middleware/
+│   │   │   └── auth.middleware.js
+│   │   ├── models/
+│   │   │   ├── Application.js
+│   │   │   ├── Resume.js
+│   │   │   ├── ResumeAnalysis.js
+│   │   │   └── User.js
+│   │   ├── routes/
+│   │   │   ├── analyzer.routes.js
+│   │   │   ├── application.routes.js
+│   │   │   ├── auth.routes.js
+│   │   │   └── resume.routes.js
+│   │   ├── services/
+│   │   │   └── skillsync.service.js
+│   │   └── server.js
+│   ├── .env.example
+│   └── package.json
 │
-├── db.example.json
+├── frontend-react/
+│   ├── src/
+│   │   ├── components/
+│   │   │   ├── templates/
+│   │   │   │   ├── Template1.jsx
+│   │   │   │   ├── Template2.jsx
+│   │   │   │   ├── Template3.jsx
+│   │   │   │   └── Template4.jsx
+│   │   │   ├── ApplicationModal.jsx
+│   │   │   ├── Footer.jsx
+│   │   │   ├── GoogleAuthButton.jsx
+│   │   │   ├── Navbar.jsx
+│   │   │   ├── ProtectedRoute.jsx
+│   │   │   └── StatusPieChart.jsx
+│   │   ├── context/
+│   │   │   └── AuthContext.jsx
+│   │   ├── pages/
+│   │   │   ├── ApplicationsPage.jsx
+│   │   │   ├── DashboardPage.jsx
+│   │   │   ├── LandingPage.jsx
+│   │   │   ├── LoginPage.jsx
+│   │   │   ├── MyResumesPage.jsx
+│   │   │   ├── ResumeAnalyzerPage.jsx
+│   │   │   ├── ResumeBuilderPage.jsx
+│   │   │   ├── ResumeInputPage.jsx
+│   │   │   ├── ResumePreviewPage.jsx
+│   │   │   ├── SignupPage.jsx
+│   │   │   └── TemplateSelectPage.jsx
+│   │   ├── services/
+│   │   │   └── api.js
+│   │   ├── styles/
+│   │   ├── utils/
+│   │   │   └── formatters.js
+│   │   ├── App.jsx
+│   │   └── main.jsx
+│   ├── .env.example
+│   ├── package.json
+│   ├── vercel.json
+│   └── vite.config.js
+│
+├── screenshots/
+│   ├── add-application.png
+│   ├── applications.png
+│   ├── edit-application.png
+│   ├── home.png
+│   ├── login.png
+│   ├── resume-builder.png
+│   └── signup.png
+│
 ├── .gitignore
-├── README.md
-│
-└── screenshots/
-    ├── home.png
-    ├── login.png
-    ├── signup.png
-    ├── applications.png
-    ├── add-application.png
-    ├── edit-application.png
-    └── resume-builder.png
+└── README.md
+```
+
+---
+
+## ⚙️ Environment Setup
+
+### Backend (`backend/.env`)
+
+See [backend/.env.example](./backend/.env.example):
+
+```env
+PORT=5000
+MONGODB_URI=your_mongodb_connection_string
+JWT_SECRET=your_jwt_secret_key
+FRONTEND_URL=http://localhost:3000
+GOOGLE_CLIENT_ID=your_google_oauth_client_id
+
+AZURE_STORAGE_CONNECTION_STRING=your_azure_storage_connection_string
+AZURE_STORAGE_CONTAINER_NAME=resumes
+AZURE_DOCUMENT_INTELLIGENCE_ENDPOINT=your_document_intelligence_endpoint
+AZURE_DOCUMENT_INTELLIGENCE_KEY=your_document_intelligence_key
+AZURE_FOUNDRY_ENDPOINT=your_foundry_endpoint
+AZURE_FOUNDRY_API_KEY=your_foundry_api_key
+AZURE_FOUNDRY_MODEL=gpt-4.1-mini
+```
+
+### Frontend (`frontend-react/.env`)
+
+See [frontend-react/.env.example](./frontend-react/.env.example):
+
+```env
+VITE_API_URL=http://localhost:5000/api
+VITE_GOOGLE_CLIENT_ID=your_google_oauth_client_id
+```
+
+### Run Locally
+
+```powershell
+# Terminal 1 - Backend
+cd backend
+npm install
+npm run dev
+
+# Terminal 2 - Frontend
+cd frontend-react
+npm install
+npm run dev
+```
