@@ -1,14 +1,20 @@
-
 node_modules/
+CE1/node_modules/
+CE2/node_modules/
+FE/node_modules/
 
 # Environment variables and secrets
 .env
 .env.*
 !.env.example
-backend/.env
-backend/.env.*
-!backend/.env.example
+CE2/.env
+CE2/.env.*
+!CE2/.env.example
+FE/.env
+FE/.env.*
+!FE/.env.example
 
 # Logs and build output
 *.log
 dist/
+FE/dist/

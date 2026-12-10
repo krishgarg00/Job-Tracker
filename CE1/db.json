@@ -207,5 +207,5 @@
       "id": "g52pAxLm7mQ"
     }
   ],
-  "$schema": "./node_modules/json-server/schema.json"
+  "resumes": []
 }

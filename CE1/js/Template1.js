@@ -16,7 +16,7 @@ async function getResumeData() {
     }
 
     const response = await fetch(
-        `https://job-tracker-d40a.onrender.com/api/resumes/${resumeId}`,
+        `http://localhost:3000/api/resumes/${resumeId}`,
         {
             headers: {
                 Authorization: `Bearer ${token}`
@@ -66,8 +66,7 @@ function renderPersonal(data) {
             ? contact.join(" | ")
             : "+91 XXXXX XXXXX";
 
-    const linkedin =
-        document.getElementById("resumeLinkedin");
+    const linkedin = document.getElementById("resumeLinkedin");
 
     if (data.linkedin) {
         linkedin.textContent = data.linkedin;
@@ -78,64 +77,58 @@ function renderPersonal(data) {
     }
 }
 
-function renderExperience(experience) {
-    const container =
-        document.getElementById("experienceContainer");
-
-    if (!experience.length) {
-        container.innerHTML =
-            '<span class="resume-muted">Experience information not added.</span>';
-        return;
-    }
-
-    container.innerHTML =
-        experience.map(item => `
-            <div class="resume-entry">
-
-                <div class="resume-subtitle">
-                    ${escapeHtml(item.jobRole)}
-                </div>
-
-                <div class="resume-main">
-                    ${escapeHtml(item.company)}
-                </div>
-
-                <div class="resume-muted">
-                    ${escapeHtml(item.duration)}
-                </div>
-
-            </div>
-        `).join("");
-}
-
 function renderEducation(education) {
     const container =
         document.getElementById("educationContainer");
 
     if (!education.length) {
         container.innerHTML =
-            '<span class="resume-muted">Education information not added.</span>';
+            "Education information not added.";
         return;
     }
 
-    container.innerHTML =
-        education.map(item => `
-            <div class="resume-entry">
+    container.innerHTML = education.map(item => `
+    <div class="resume-entry">
+        <div class="resume-subtitle">
+            ${escapeHtml(item.degree)}
+        </div>
 
-                <div class="resume-subtitle">
-                    ${escapeHtml(item.degree)}
-                </div>
+        <div class="resume-main">
+            ${escapeHtml(item.college)}
+        </div>
 
-                <div class="resume-main">
-                    ${escapeHtml(item.college)}
-                </div>
+        <div class="resume-muted">
+            ${escapeHtml(item.graduationYear)}
+        </div>
+    </div>
+`).join("");
+}
 
-                <div class="resume-muted">
-                    ${escapeHtml(item.graduationYear)}
-                </div>
+function renderExperience(experience) {
+    const container =
+        document.getElementById("experienceContainer");
 
-            </div>
-        `).join("");
+    if (!experience.length) {
+        container.innerHTML =
+            "Experience information not added.";
+        return;
+    }
+
+    container.innerHTML = experience.map(item => `
+    <div class="resume-entry">
+        <div class="resume-subtitle">
+            ${escapeHtml(item.jobRole)}
+        </div>
+
+        <div class="resume-main">
+            ${escapeHtml(item.company)}
+        </div>
+
+        <div class="resume-muted">
+            ${escapeHtml(item.duration)}
+        </div>
+    </div>
+`).join("");
 }
 
 function renderSkills(skills) {
@@ -148,12 +141,11 @@ function renderSkills(skills) {
         return;
     }
 
-    container.innerHTML =
-        skills.map(skill => `
-            <span class="skill-entry">
-                ${escapeHtml(skill)}
-            </span>
-        `).join("");
+    container.innerHTML = skills.map(skill => `
+    <span class="skill-entry">
+        ${escapeHtml(skill)}
+    </span>
+`).join("");
 }
 
 function renderProjects(projects) {
@@ -166,37 +158,31 @@ function renderProjects(projects) {
         return;
     }
 
-    container.innerHTML =
-        projects.map(project => {
+    container.innerHTML = projects.map(project => {
+        const name = project.name || "Project";
+        const details =
+            project.details ||
+            project.description ||
+            "";
 
-            const name =
-                project.name || "Project";
+        return `
+        <div class="resume-entry">
+            <div class="resume-subtitle">
+                ${escapeHtml(name)}
+            </div>
 
-            const details =
-                project.details ||
-                project.description ||
-                "";
-
-            return `
-                <div class="resume-entry">
-
-                    <div class="resume-subtitle">
-                        ${escapeHtml(name)}
-                    </div>
-
-                    ${details
-                    ? `
-                                <div class="resume-content">
-                                    ${escapeHtml(details)
-                        .replace(/\n/g, "<br>")}
-                                </div>
-                            `
-                    : ""
-                }
-
-                </div>
-            `;
-        }).join("");
+            ${details
+                ? `
+                        <div class="resume-content">
+                            ${escapeHtml(details)
+                    .replace(/\n/g, "<br>")}
+                        </div>
+                    `
+                : ""
+            }
+        </div>
+    `;
+    }).join("");
 }
 
 async function renderResume() {
