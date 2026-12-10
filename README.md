@@ -118,34 +118,45 @@ Powered by **Microsoft Foundry**, **Azure Document Intelligence**, and **Azure B
 ```text
 Job-Tracker/
 │
-├── backend/
-│   ├── src/
-│   │   ├── config/
-│   │   │   └── db.js
-│   │   ├── controllers/
-│   │   │   ├── analyzer.controller.js
-│   │   │   ├── application.controller.js
-│   │   │   ├── auth.controller.js
-│   │   │   └── resume.controller.js
-│   │   ├── middleware/
-│   │   │   └── auth.middleware.js
-│   │   ├── models/
-│   │   │   ├── Application.js
-│   │   │   ├── Resume.js
-│   │   │   ├── ResumeAnalysis.js
-│   │   │   └── User.js
-│   │   ├── routes/
-│   │   │   ├── analyzer.routes.js
-│   │   │   ├── application.routes.js
-│   │   │   ├── auth.routes.js
-│   │   │   └── resume.routes.js
-│   │   ├── services/
-│   │   │   └── skillsync.service.js
-│   │   └── server.js
-│   ├── .env.example
-│   └── package.json
+├── CE1/                         # Continuous Evaluation 1 (HTML, CSS, Vanilla JS + JSON API)
+│   ├── assets/
+│   ├── css/
+│   ├── html/
+│   ├── js/
+│   ├── db.json
+│   ├── package.json
+│   ├── package-lock.json
+│   └── server.js
 │
-├── frontend-react/
+├── CE2/                         # Continuous Evaluation 2 (Express + MongoDB MVC Backend)
+│   ├── config/
+│   │   └── db.js
+│   ├── controllers/
+│   │   ├── analyzer.controller.js
+│   │   ├── application.controller.js
+│   │   ├── auth.controller.js
+│   │   └── resume.controller.js
+│   ├── middleware/
+│   │   └── auth.middleware.js
+│   ├── models/
+│   │   ├── Application.js
+│   │   ├── Resume.js
+│   │   ├── ResumeAnalysis.js
+│   │   └── User.js
+│   ├── routes/
+│   │   ├── analyzer.routes.js
+│   │   ├── application.routes.js
+│   │   ├── auth.routes.js
+│   │   └── resume.routes.js
+│   ├── services/
+│   │   └── skillsync.service.js
+│   ├── .env.example
+│   ├── .gitignore
+│   ├── package.json
+│   ├── package-lock.json
+│   └── server.js
+│
+├── FE/                          # React Frontend Project (Converted from CE1)
 │   ├── src/
 │   │   ├── components/
 │   │   │   ├── templates/
@@ -181,7 +192,10 @@ Job-Tracker/
 │   │   ├── App.jsx
 │   │   └── main.jsx
 │   ├── .env.example
+│   ├── .gitignore
+│   ├── index.html
 │   ├── package.json
+│   ├── package-lock.json
 │   ├── vercel.json
 │   └── vite.config.js
 │
@@ -202,9 +216,18 @@ Job-Tracker/
 
 ## ⚙️ Environment Setup
 
-### Backend (`backend/.env`)
+### CE1 (`CE1/` — Standalone Vanilla JS + JSON Storage)
 
-See [backend/.env.example](./backend/.env.example):
+```powershell
+cd CE1
+npm install
+npm start
+# Opens at http://localhost:3000
+```
+
+### CE2 Backend (`CE2/.env`)
+
+See [CE2/.env.example](./CE2/.env.example):
 
 ```env
 PORT=5000
@@ -222,25 +245,25 @@ AZURE_FOUNDRY_API_KEY=your_foundry_api_key
 AZURE_FOUNDRY_MODEL=gpt-4.1-mini
 ```
 
-### Frontend (`frontend-react/.env`)
+### FE React Frontend (`FE/.env`)
 
-See [frontend-react/.env.example](./frontend-react/.env.example):
+See [FE/.env.example](./FE/.env.example):
 
 ```env
 VITE_API_URL=http://localhost:5000/api
 VITE_GOOGLE_CLIENT_ID=your_google_oauth_client_id
 ```
 
-### Run Locally
+### Run CE2 + FE Locally
 
 ```powershell
-# Terminal 1 - Backend
-cd backend
+# Terminal 1 - CE2 Backend
+cd CE2
 npm install
 npm run dev
 
-# Terminal 2 - Frontend
-cd frontend-react
+# Terminal 2 - FE React Frontend
+cd FE
 npm install
 npm run dev
 ```

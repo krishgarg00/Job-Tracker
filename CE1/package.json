@@ -1,0 +1,23 @@
+{
+  "name": "jobvault-ce1",
+  "version": "1.0.0",
+  "description": "JobVault CE1 - HTML, CSS, Vanilla JS & Local JSON Backend API",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "keywords": [
+    "job",
+    "application",
+    "tracker",
+    "resume"
+  ],
+  "author": "JobVault",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "cors": "^2.8.6",
+    "express": "^5.3.0"
+  }
+}

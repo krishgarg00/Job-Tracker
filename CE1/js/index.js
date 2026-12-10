@@ -43,5 +43,5 @@ function logout() {
   sessionStorage.removeItem("jobVaultResumeId");
   sessionStorage.removeItem("selectedResumeTemplate");
 
-  window.location.href = "/";
+  window.location.href = "index.html";
 }

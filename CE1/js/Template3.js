@@ -8,7 +8,7 @@ async function getData() {
     }
 
     const response = await fetch(
-        `https://job-tracker-d40a.onrender.com/api/resumes/${resumeId}`,
+        `http://localhost:3000/api/resumes/${resumeId}`,
         {
             headers: {
                 Authorization: `Bearer ${token}`
