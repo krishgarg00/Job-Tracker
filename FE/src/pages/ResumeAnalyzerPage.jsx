@@ -82,7 +82,7 @@ export default function ResumeAnalyzerPage() {
         }
         if (missing.length > 0) {
           setConfigWarning(
-            `Backend configuration needed in backend/.env for: ${missing.join(", ")}.`
+            `Backend configuration needed in CE2/.env for: ${missing.join(", ")}.`
           );
         }
       } else {
