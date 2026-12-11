@@ -2,6 +2,11 @@
 
 JobVault is a full-stack career management platform that combines **job application tracking, application analytics, a multi-template resume builder, and SkillSync's AI-powered resume analysis** into a single web application.
 
+## 🌐 Live Deployment
+
+- **Frontend (Vercel - React `FE`):** https://job-tracker-frontend-three-tau.vercel.app/
+- **Backend API (Render - Express `CE2`):** https://job-tracker-d40a.onrender.com/
+
 ---
 
 ## 📌 Overview
