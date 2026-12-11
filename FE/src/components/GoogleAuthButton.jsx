@@ -80,7 +80,7 @@ export default function GoogleAuthButton({
 }) {
   const handleUnconfiguredClick = () => {
     onError?.(
-      "Google Sign-In requires VITE_GOOGLE_CLIENT_ID in your frontend .env and GOOGLE_CLIENT_ID in backend .env."
+      "Google Sign-In requires VITE_GOOGLE_CLIENT_ID in FE/.env and GOOGLE_CLIENT_ID in CE2/.env."
     );
   };
 
